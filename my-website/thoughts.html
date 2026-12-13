@@ -9,6 +9,15 @@ title: Thoughts
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thoughts — YOUR NAME</title>
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="YOUR NAME — Thoughts RSS feed" href="feed.xml">
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body class="thoughts-page">
 
@@ -16,6 +25,7 @@ title: Thoughts
   <a href="index.html">Home</a> |
   <a href="papers.html">Papers</a> |
   <a href="programs.html">Programs</a> |
+  <a href="working-on.html">Working on</a> |
   <span class="current">Thoughts</span> |
   <a href="bio.html">Bio</a>
 </p>
@@ -38,6 +48,7 @@ title: Thoughts
 
 <h2>Notes</h2>
 <p>Add a dated Markdown post in the <code>_posts/</code> folder to publish a thought.</p>
+<p>Write inline formulas as <code>$x^2 + y^2 = z^2$</code> and display formulas on separate lines between <code>$$</code> markers. <a href="feed.xml">Subscribe to the Thoughts RSS feed</a>.</p>
 
 {% if site.posts.size > 0 %}
 {% for post in site.posts %}
