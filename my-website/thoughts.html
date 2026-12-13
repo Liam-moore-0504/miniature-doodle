@@ -1,0 +1,60 @@
+---
+layout: null
+title: Thoughts
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thoughts — YOUR NAME</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="thoughts-page">
+
+<p class="nav">
+  <a href="index.html">Home</a> |
+  <a href="papers.html">Papers</a> |
+  <a href="programs.html">Programs</a> |
+  <span class="current">Thoughts</span> |
+  <a href="bio.html">Bio</a>
+</p>
+
+<aside class="sticker-row" aria-label="Decorative GIF stickers">
+  <div class="sticker">
+    <img src="images/sticker-1.gif" alt="Decorative animated sticker"
+         onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+    <span class="sticker-placeholder" hidden>Add sticker-1.gif</span>
+  </div>
+  <div class="sticker">
+    <img src="images/sticker-2.gif" alt="Decorative animated sticker"
+         onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+    <span class="sticker-placeholder" hidden>Add sticker-2.gif</span>
+  </div>
+</aside>
+
+<h1>Thoughts</h1>
+<hr>
+
+<h2>Notes</h2>
+<p>Add a dated Markdown post in the <code>_posts/</code> folder to publish a thought.</p>
+
+{% if site.posts.size > 0 %}
+{% for post in site.posts %}
+<article class="thought">
+  <h3>{{ post.title | escape }}</h3>
+  <p class="date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time></p>
+  {{ post.content }}
+</article>
+{% endfor %}
+{% else %}
+<p>No thoughts posted yet.</p>
+{% endif %}
+
+<h2>Essays</h2>
+<p>Longer essays can still be added as PDFs in the <code>thoughts/</code> folder.</p>
+
+<p class="footer"><a href="index.html">Return to Home Page</a></p>
+
+</body>
+</html>
