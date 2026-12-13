@@ -111,7 +111,8 @@ ul.menu li::before {
 /* ===== GIF sticker slots ===== */
 .sticker-row {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 28px;
   align-items: center;
   min-height: 78px;
   max-width: 560px;
