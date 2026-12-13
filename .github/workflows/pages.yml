@@ -6,6 +6,8 @@ on:
     paths:
       - "my-website/**"
       - ".github/workflows/pages.yml"
+      - ".github/workflows/jekyll-gh-pages.yml"
+      - ".github/workflows/static.yml"
   workflow_dispatch:
 
 permissions:
