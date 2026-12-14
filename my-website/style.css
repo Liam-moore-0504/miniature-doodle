@@ -173,9 +173,11 @@ ul.menu li::before {
 
 article.thought {
   margin: 24px 0;
-  padding: 1px 18px 14px;
-  border-left: 3px solid rgba(93, 82, 37, 0.55);
+  padding: 12px 20px 16px;
+  border: 2px solid rgba(93, 82, 37, 0.55);
+  border-radius: 22px 22px 22px 7px;
   background: rgba(255, 248, 213, 0.48);
+  box-shadow: 4px 5px 0 rgba(93, 82, 37, 0.12);
 }
 article.thought h3 { margin-top: 14px; }
 
