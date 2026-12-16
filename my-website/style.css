@@ -185,11 +185,20 @@ article.thought h3 { margin-top: 14px; }
 ol li, ul li { margin: 8px 0; }
 
 .cake-paper-note {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
   display: inline-flex;
   align-items: center;
   color: #9a3e23;
   font: 16px "Comic Sans MS", cursive;
   vertical-align: middle;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.cake-paper-entry {
+  position: relative;
+  display: inline-block;
 }
 .cake-paper-note svg {
   width: 64px;
@@ -208,4 +217,13 @@ ol li, ul li { margin: 8px 0; }
 @media (max-width: 520px) {
   body { margin: 24px auto; }
   .sticker-row { max-width: 78%; }
+  .cake-paper-note {
+    position: static;
+    transform: none;
+  }
+  .cake-paper-entry {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
