@@ -36,9 +36,12 @@
 </aside>
 
 <h1>Papers</h1>
-<div class="paper-switch" role="group" aria-label="Choose which papers to show" hidden>
+<div class="paper-interests" hidden>
+<span id="interests-label">Interests:</span>
+<div class="paper-switch" role="group" aria-labelledby="interests-label">
   <button type="button" data-panel="scissors-congruence" aria-pressed="true">Scissors Congruence</button>
   <button type="button" data-panel="miscellaneous" aria-pressed="false">Miscellaneous</button>
+</div>
 </div>
 <hr>
 
@@ -145,7 +148,7 @@
       });
     });
     window.addEventListener("hashchange", showFromAddress);
-    document.querySelector(".paper-switch").hidden = false;
+    document.querySelector(".paper-interests").hidden = false;
     showFromAddress();
   })();
 </script>
