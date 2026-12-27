@@ -182,38 +182,11 @@ article.thought {
 article.thought h3 { margin-top: 14px; }
 
 /* ===== Switch on the Papers page ===== */
-.paper-interests {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px 12px;
-  margin: 18px 0 0;
-}
-.paper-interests[hidden] { display: none; }
-.paper-switch {
-  display: flex;
-  border: 1px solid #43664b;
-  border-radius: 999px;
-  overflow: hidden;
-}
-.paper-switch button {
-  padding: 6px 20px;
-  border: 0;
-  background: rgba(244, 241, 218, 0.72);
-  color: #1d2730;
-  font: inherit;
-  cursor: pointer;
-}
-.paper-switch button:hover { background: #f4f1da; }
-.paper-switch button[aria-pressed="true"] {
-  background: #43664b;
-  color: #fff;
-}
-.paper-switch button:focus-visible {
-  outline: 2px solid #9a3e23;
-  outline-offset: -4px;
-  border-radius: 999px;
+.paper-interests { text-align: center; }
+.paper-interests a[aria-current] {
+  color: inherit;
+  font-weight: bold;
+  text-decoration: none;
 }
 
 /* ===== Lists of papers ===== */
@@ -252,7 +225,6 @@ ol li, ul li { margin: 8px 0; }
 @media (max-width: 520px) {
   body { margin: 24px auto; }
   .sticker-row { max-width: 78%; }
-  .paper-switch button { padding: 6px 12px; }
   .cake-paper-note {
     position: static;
     transform: none;

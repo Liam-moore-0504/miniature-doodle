@@ -36,13 +36,11 @@
 </aside>
 
 <h1>Papers</h1>
-<div class="paper-interests" hidden>
-<span id="interests-label">Interests:</span>
-<div class="paper-switch" role="group" aria-labelledby="interests-label">
-  <button type="button" data-panel="scissors-congruence" aria-pressed="true">Scissors Congruence</button>
-  <button type="button" data-panel="miscellaneous" aria-pressed="false">Miscellaneous</button>
-</div>
-</div>
+<p class="paper-interests" hidden>
+  Interests:
+  <a href="#scissors-congruence">Scissors Congruence</a> |
+  <a href="#miscellaneous">Miscellaneous</a>
+</p>
 <hr>
 
 <section class="paper-panel" data-name="scissors-congruence" aria-label="Scissors Congruence">
@@ -128,25 +126,18 @@
   // Switch between the two groups of papers. Without JavaScript, both are shown.
   // papers.html#miscellaneous links straight to the second group.
   (function () {
-    var buttons = document.querySelectorAll(".paper-switch button");
+    var links = document.querySelectorAll(".paper-interests a");
     var panels = document.querySelectorAll(".paper-panel");
 
-    function show(name) {
-      buttons.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.dataset.panel === name));
+    function showFromAddress() {
+      var name = location.hash === "#miscellaneous" ? "miscellaneous" : "scissors-congruence";
+      links.forEach(function (a) {
+        if (a.hash === "#" + name) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
       });
       panels.forEach(function (p) { p.hidden = p.dataset.name !== name; });
     }
-    function showFromAddress() {
-      show(location.hash === "#miscellaneous" ? "miscellaneous" : "scissors-congruence");
-    }
 
-    buttons.forEach(function (b) {
-      b.addEventListener("click", function () {
-        history.replaceState(null, "", "#" + b.dataset.panel);
-        show(b.dataset.panel);
-      });
-    });
     window.addEventListener("hashchange", showFromAddress);
     document.querySelector(".paper-interests").hidden = false;
     showFromAddress();
